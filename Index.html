@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Ciara</title>
+<meta name="claude:search" content="A New Year greeting page with fireworks, a short love note in cursive over tulips and baby’s breath, and a yes or no question for 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#4a2636;--rose:#b24a6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Great Vibes',cursive;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 24px 28px;position:relative}
+svg{width:100%;flex:1;min-height:0}
+#s{min-height:44%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-weight:400;font-size:clamp(3rem,14vw,4.6rem);line-height:1.15;margin:0}
+p{font-size:clamp(2rem,8.5vw,2.6rem);line-height:1.35;margin:0}
+.row{display:flex;gap:16px;justify-content:center;margin-top:24px}
+button{font:italic 500 1.4rem 'Cormorant Garamond',serif;letter-spacing:.04em;border:1px solid var(--rose);background:var(--rose);color:#fff;border-radius:99px;padding:11px 40px;cursor:pointer;box-shadow:0 8px 20px #b24a6e33}
+button.no{background:#fff;color:var(--rose);box-shadow:none;transition:transform .25s;position:relative;z-index:3}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.g{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .7s,transform .9s cubic-bezier(.3,1.5,.5,1)}
+.g.on{opacity:1;transform:none}
+.sw{animation:sw 4s ease-in-out infinite alternate;transform-origin:160px 270px}
+@keyframes sw{from{rotate:-1.2deg}to{rotate:1.2deg}}
+#s>*{animation:in .8s both}@keyframes in{from{opacity:0;translate:0 14px}}
+.fall{position:fixed;top:-40px;z-index:2;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{translate:40px 110vh;rotate:540deg}}
+body.yes svg{animation:big 1.6s ease-in-out 3 alternate}@keyframes big{to{scale:1.09}}
+.bg{position:fixed;pointer-events:none;opacity:.3;animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{translate:18px -36px;rotate:25deg}}
+.note{border:1px solid #e6c3cf;border-radius:6px;background:#fffdfc;padding:10px 18px;box-shadow:0 10px 28px #b24a6e22}
+.note p{font-size:clamp(1.45rem,6vw,1.8rem);line-height:1.3}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<svg id="f" viewBox="0 0 320 330" role="img" aria-label="A wrapped bouquet of white, yellow and pink tulips with baby’s breath"></svg>
+<div id="s" aria-live="polite"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const F=$('f');
+const grad=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+let n=7;const R=()=>(n=(n*16807)%2147483647)/2147483647;
+const G=(st,i,x)=>`<g class="g" data-s="${st}" style="transition-delay:${i*70}ms">${x}</g>`;
+let o='<defs>'+grad('w','#fff','#fbf6e8','#cfd8b4')+grad('ty','#fff3a8','#ffd23f','#c9a227')+grad('k','#ffe8ee','#f6a9c0','#c9708f')+grad('l','#c4d8b8','#7da071','#46663f')+grad('wr','#fff','#f8ebe6','#e5cbc0')+'</defs><g class="sw">';
+[[75,190,-62],[245,190,62],[78,145,-40],[242,145,40],[115,105,-18],[205,105,18],[160,90,0]].forEach(([x,y,r],i)=>{
+ let q=`<path d="M0 40Q0-10 0-55" stroke="#8aa58a" stroke-width="1.5" fill="none"/>`;
+ for(let k=0;k<5;k++)q+=`<ellipse cx="${k%2?9:-9}" cy="${25-k*17}" rx="10" ry="7" fill="#a8bfa9"/>`;
+ o+=G(i<4?1:2,i,`<g transform="translate(${x} ${y}) rotate(${r})">${q}<path d="M8 45C-20 15-12-35 14-62C10-25 30 5 8 45Z" fill="url(#l)"/></g>`)});
+const T=[[160,52,'ty',0],[112,66,'w',-16],[210,66,'k',15],[72,98,'k',-30],[251,100,'w',29],[137,97,'k',-6],[186,99,'w',7],[97,132,'ty',-22],[226,134,'ty',21],[160,135,'k',1],[57,148,'w',-42],[266,152,'k',40],[126,165,'w',-12],[197,167,'k',12],[161,185,'ty',3]];
+T.forEach(([x,y,c,r],i)=>o+=G(i<3?0:i<7?1:i<11?2:3,i%4,`<path d="M160 280Q${(x+160)/2} ${y+80} ${x} ${y+15}" stroke="#6b8f62" stroke-width="3.4" fill="none"/><g transform="translate(${x} ${y}) rotate(${r})" fill="url(#${c})" stroke="#94566a" stroke-opacity=".3" stroke-width=".8"><path d="M0-31C10-24 16-8 12 8L-12 8C-16-8-10-24 0-31Z" opacity=".85"/><path d="M-15-25C-29-4-22 23 1 24C14 8 3-15-15-25Z"/><path d="M15-25C29-4 22 23-1 24C-14 8-3-15 15-25Z"/><path d="M-1-17C-14-2-13 19 0 24C13 19 14-2-1-17Z"/><path d="M-5-8Q-9 6-3 17M7-6Q10 5 5 14" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/></g>`));
+[[36,125],[55,70],[105,35],[170,20],[228,40],[278,88],[290,135],[85,170],[237,175],[120,130],[205,128],[140,62],[186,66],[125,195],[196,197]].forEach(([x,y],i)=>{
+ let q='';for(let k=0;k<8;k++){const u=x+R()*38-19,v=y+R()*34-17;
+  q+=`<path d="M160 240Q${x} ${y+40} ${u} ${v}" stroke="#a9bd9f" stroke-width=".45" fill="none"/>`;
+  for(let j=0;j<4;j++){const a=u+R()*10-5,b=v+R()*10-5;q+=`<circle cx="${a}" cy="${b}" r="${2+R()*1.4}" fill="#fff" stroke="#c4adb6" stroke-width=".5"/><circle cx="${a}" cy="${b}" r=".7" fill="#dfe3b8"/>`}}
+ o+=G(1+i%3,i%5,q)});
+o+=G(0,0,`<g fill="url(#wr)" stroke="#d3b4a8" stroke-width=".8"><path d="M48 172Q100 190 160 228L178 325L128 328Q85 250 48 172Z"/><path d="M272 172Q220 190 160 228L142 325L192 328Q235 250 272 172Z"/><path d="M88 205Q125 232 160 225Q195 232 232 205L184 322Q160 332 136 322Z" opacity=".96"/></g><path d="M100 215L146 318M220 215L174 318" stroke="#d3b4a8" fill="none"/><g fill="#e59ab4" stroke="#b9647f"><path d="M160 262C118 228 104 290 160 268C216 290 202 228 160 262Z"/><path d="M155 268Q140 295 124 315L142 311L147 325Q153 295 165 270ZM165 268Q180 292 198 308L181 309L177 324Q170 295 155 270Z"/><ellipse cx="160" cy="266" rx="9" ry="8"/></g>`);
+F.innerHTML=o+'</g>';
+const grow=st=>setTimeout(()=>F.querySelectorAll('.g').forEach(e=>e.classList.toggle('on',+e.dataset.s<=st)),60);
+function party(){
+ document.body.classList.add('yes');grow(3);
+ for(let k=0;k<90;k++){const e=document.createElement('span');e.className='fall';e.textContent=['❤','✿','❀','🌷'][k%4];
+  e.style.cssText=`left:${Math.random()*100}vw;color:${['#e8628f','#f2b705','#f6a9c0'][k%3]};font-size:${16+Math.random()*22}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*3}s`;
+  document.body.append(e);setTimeout(()=>e.remove(),10000)}
+ for(let k=0;k<16;k++)setTimeout(boom,k*280);
+}
+const pages=[
+['<h1>Happy New Year, Ciara</h1>','Open'],
+['<p>You made my year the best ever since I met you.</p>','Next'],
+['<p>Our first actual interaction was odd. The plot twist of my life, but you truly made 2026 special for me.</p>','Next'],
+['<div class="note"><p>Every flower here means something.</p><p>One is for making me happy.<br>One is for scolding me.<br>One is for tolerating me.<br>One is for making 2026 special.<br>And all the rest are for you, just being you.</p></div>','Next'],
+['<p>I know I’m not perfect, or the best…</p>','Next'],
+['<p>but I’m asking you to be my girlfriend for 2027.</p>',null]];
+let i=0;
+function show(){
+ grow(Math.min(i,3));
+ const [h,b]=pages[i];
+ $('s').innerHTML=h+(b?`<div class="row"><button id="n">${b}</button></div>`:'<div class="row"><button id="y">Yes</button><button id="x" class="no">No</button></div>');
+ if(b)$('n').onclick=()=>{i++;show()};
+ else{
+  let n=0,dx=0,dy=0;
+  $('x').onclick=e=>{const el=e.currentTarget;if(n>=4){el.style.visibility='hidden';return}const r=el.getBoundingClientRect(),w=el.offsetWidth/2,h=el.offsetHeight/2;
+   const bx=r.left+r.width/2-dx,by=r.top+r.height/2-dy;n++;
+   dx=w+Math.random()*(innerWidth-2*w)-bx;dy=innerHeight*(n%2?.1:.45)+Math.random()*innerHeight*.35+h-by;
+   el.style.transform=`translate(${dx}px,${dy}px) scale(${Math.max(.35,1-n*.12)})`};
+  $('y').onclick=()=>{$('x').remove();$('s').innerHTML='<h1>She said yes!</h1><p>Here’s to you and me in 2027. I hope we end it together too.</p>';party()};
+ }
+}
+const c=$('c'),g=c.getContext('2d');
+let P=[];
+function size(){c.width=innerWidth;c.height=innerHeight}
+addEventListener('resize',size);size();
+function boom(){
+ const x=c.width*(.15+Math.random()*.7),y=c.height*(.1+Math.random()*.4),f=['#e8628f','#f2b705','#ff9fbd','#c98a2b','#b784d6'][Math.random()*5|0];
+ for(let a=0;a<50;a++){const s=1+Math.random()*3;P.push({x,y,u:Math.cos(a)*s,v:Math.sin(a)*s,l:1,f})}
+}
+(function draw(){
+ g.clearRect(0,0,c.width,c.height);
+ P=P.filter(p=>p.l>0);
+ for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.03;p.l-=.012;g.globalAlpha=Math.max(p.l,0);g.fillStyle=p.f;g.beginPath();g.arc(p.x,p.y,3.5,0,7);g.fill()}
+ requestAnimationFrame(draw);
+})();
+show();
+for(let k=0;k<22;k++){const e=document.createElement('span');e.className='bg';e.setAttribute('aria-hidden','true');e.textContent=['🦋','✿','♡','🌸','✦'][k%5];
+ e.style.cssText=`left:${(k*37)%94+2}%;top:${(k*53)%95}%;color:${['#e59ab4','#f0c23a','#d98aa4'][k%3]};font-size:${14+k*7%18}px;animation-delay:-${k%7}s`;
+ document.body.prepend(e)}
+for(let k=0;k<6;k++)setTimeout(boom,k*350);
+setInterval(()=>{if(i===0&&!document.hidden)boom()},900);
+</script>
+</body>
+</html>
